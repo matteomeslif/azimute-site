@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Azimute</title>
+  <meta name="description" content="Azimute — site en construction.">
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --text: #1b1b1b;
+      --muted: #6b6b6b;
+      --accent: #2b5cff;
+      --max: 1100px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: inherit; }
+
+    .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* En-tête */
+    header { padding: 24px 0; }
+    header .container { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-weight: 700; font-size: 1.25rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
+    nav ul { list-style: none; display: flex; gap: 28px; }
+    nav a { text-decoration: none; color: var(--muted); }
+    nav a:hover { color: var(--text); }
+
+    /* Section principale */
+    main { flex: 1; display: flex; align-items: center; }
+    .hero { padding: 80px 0; }
+    .hero h1 { font-size: clamp(2.5rem, 7vw, 5.5rem); line-height: 1.05; letter-spacing: -0.02em; max-width: 14ch; }
+    .hero p { margin-top: 24px; font-size: 1.15rem; color: var(--muted); max-width: 48ch; }
+    .btn {
+      display: inline-block; margin-top: 36px; padding: 14px 28px;
+      background: var(--text); color: var(--bg); text-decoration: none; border-radius: 999px;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--accent); }
+
+    /* Pied de page */
+    footer { padding: 24px 0; color: var(--muted); font-size: 0.9rem; }
+
+    @media (max-width: 600px) {
+      nav ul { gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <a href="#" class="logo">Azimute</a>
+      <nav>
+        <ul>
+          <li><a href="#projets">Projets</a></li>
+          <li><a href="#a-propos">À propos</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <h1>Trouver le bon cap.</h1>
+      <p>Bienvenue sur le site d'Azimute. Le site est en cours de construction — revenez bientôt.</p>
+      <a href="#contact" class="btn">Nous contacter</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; <span id="annee"></span> Azimute
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("annee").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
