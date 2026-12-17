@@ -131,16 +131,13 @@
     }, DUREE + 120);
   }
 
-  // Scroll pendant le survol du texte : on parcourt Longboard → BMX → Skate (et retour
-  // en remontant). Arrivé au bout, la page reprend son défilement normal.
+  // Souris dans la zone (photo centrale + texte) : la page ne défile jamais.
+  // Molette vers le bas = activité suivante, en boucle (Longboard → BMX → Skate → Longboard) ;
+  // vers le haut = activité précédente.
   const surMolette = (e) => {
-    if (Math.abs(e.deltaY) < 2) return;
-    const sens = e.deltaY > 0 ? 1 : -1;
-    if (occupe || Date.now() < verrou) { e.preventDefault(); return; }
-    const possible = sens > 0 ? etat < ETATS.length - 1 : etat > 0;
-    if (!possible) return; // bout du carrousel : la page défile
     e.preventDefault();
-    aller(sens);
+    if (Math.abs(e.deltaY) < 2 || occupe || Date.now() < verrou) return;
+    aller(e.deltaY > 0 ? 1 : -1);
   };
   // zones actives : le texte central et la photo centrale
   zone.addEventListener("wheel", surMolette, { passive: false });
@@ -263,16 +260,17 @@
   }
 
   // Molette sur le bloc central : la page ne défile plus, chaque cran fait avancer
-  // (ou reculer) l'animation d'une étape. Au bout, la page reprend son défilement.
+  // (ou reculer) l'animation d'une étape, en boucle.
   const zone = document.getElementById("equipe-zone");
   let verrou = 0;
   zone.addEventListener("wheel", (e) => {
-    if (Math.abs(e.deltaY) < 2) return;
-    const sens = e.deltaY > 0 ? 1 : -1;
-    if (occupe || Date.now() < verrou) { e.preventDefault(); return; }
-    const possible = sens > 0 ? cible < ETAPES : cible > 0;
-    if (!possible) return; // bout de l'animation : la page défile
+    // Souris sur le bloc central : la page ne défile jamais, la molette fait tourner
+    // l'animation en boucle (l'étape 6 est identique à l'étape 0).
     e.preventDefault();
+    if (Math.abs(e.deltaY) < 2 || occupe || Date.now() < verrou) return;
+    const sens = e.deltaY > 0 ? 1 : -1;
+    if (sens > 0 && etapeAffichee === ETAPES) { etapeAffichee = cible = 0; tours = 0; }
+    if (sens < 0 && etapeAffichee === 0) { etapeAffichee = cible = ETAPES; tours = ETAPES / 2; }
     cible += sens;
     avancer().then(() => (verrou = Date.now() + 300));
   }, { passive: false });
