@@ -62,9 +62,11 @@
 .activites__titre,
 .activites__texte { transition: transform .45s cubic-bezier(.4, 0, .2, 1), opacity .45s ease; }
 /* Zone de survol fixe (le texte qui glisse ne doit pas relancer le survol) */
-.activites__zone { position: absolute; left: 474px; top: 2079px; width: 618px; height: 200px; cursor: pointer; }
-.activites__zone .activites__titre { left: 0; top: 0; }
-.activites__zone .activites__texte { left: 65px; top: 53px; }
+/* Couvre d'un seul tenant la photo centrale, le titre et le texte (sans l'écart entre eux) :
+   souris dedans, la molette fait tourner le carrousel au lieu de faire défiler la page */
+.activites__zone { position: absolute; left: 458px; top: 1669px; width: 634px; height: 630px; cursor: pointer; }
+.activites__zone .activites__titre { left: 16px; top: 410px; }
+.activites__zone .activites__texte { left: 81px; top: 463px; }
 .activites__zone:focus-visible { outline: none; }
 .activites__zone:focus-visible .activites__texte { outline: 2px solid var(--bleu); outline-offset: 8px; }
 .is-sortie { transform: translateX(-48px) !important; opacity: 0; }
