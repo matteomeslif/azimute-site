@@ -1,0 +1,155 @@
+/* =========================================================
+   Page « Wireframe - Home » (1440 × 5867)
+   ========================================================= */
+.canvas--home { height: 5867px; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: absolute; left: 0; top: -22px;
+  width: 1440px; height: 818px;
+  background: var(--gris-placeholder);
+  overflow: hidden;
+}
+.hero__cadre {
+  left: -129px; top: -101px; width: 1719px; height: 995px;
+  transform: scaleX(-1); /* image retournée comme dans Figma */
+}
+.hero__voile { position: absolute; inset: 0; background: #00000033; border-radius: 4px; }
+.hero__typo {
+  left: 325px; top: 367px; width: 789.032px; height: 139.256px;
+  display: flex; align-items: center; justify-content: center;
+}
+.hero__typo-crop { position: relative; width: 788px; height: 133px; overflow: hidden; transform: rotate(-0.46deg); flex: none; }
+.hero__typo-crop img { position: absolute; max-width: none; width: 100%; height: 592.73%; left: 0.03%; top: -380.45%; }
+.hero__disciplines { left: 832px; top: 503px; width: 291px; height: 22px; color: var(--blanc); white-space: nowrap; }
+.hero__disciplines span { position: absolute; top: 0; }
+.hero__slogan { left: 832px; top: 651px; width: 197px; color: var(--blanc); }
+
+/* ---------- Présentation ---------- */
+.presa__ville { left: 101px; top: 823px; }
+.presa__adresse { left: 633px; top: 823px; }
+.presa__phrase {
+  left: 401.5px; top: 1076px; width: 636px;
+  text-align: center; color: var(--blanc);
+}
+.chiffres {
+  left: 137px; top: 1446px;
+  display: flex; align-items: center; gap: 386px;
+  color: var(--bleu); font-weight: 600;
+}
+.chiffre { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.chiffre__nombre { font-size: 48px; width: 100%; }
+.chiffre:first-child { width: 118px; }
+.chiffre:first-child .chiffre__nombre { text-align: left; }
+.chiffre:nth-child(2), .chiffre:nth-child(3) { width: 138px; }
+.chiffre__label { white-space: nowrap; }
+
+/* ---------- Activités ---------- */
+.activites__photos { left: 58px; top: 1669px; display: flex; gap: 92px; }
+.activites__photo { position: relative; height: 278px; overflow: hidden; background: var(--gris-placeholder); flex: none; }
+.activites__photo:nth-child(1) { width: 308px; }
+.activites__photo:nth-child(1) .cadre { left: -109px; top: 0; width: 480px; height: 278px; }
+.activites__photo:nth-child(2) { width: 511px; }
+.activites__photo:nth-child(2) .cadre { left: 0; top: -9px; width: 511px; height: 296px; }
+.activites__photo:nth-child(3) { width: 321px; }
+.activites__photo:nth-child(3) .cadre { left: 0; top: -22px; width: 321px; height: 321px; }
+.activites__titre { left: 474px; top: 2079px; color: var(--gris-clair); white-space: nowrap; }
+.activites__texte { left: 539px; top: 2132px; width: 553px; }
+.activites__btn { position: absolute; left: 931px; top: 2318px; width: 130px; }
+
+/* Carrousel : glissement léger vers la gauche (sortie), puis arrivée depuis la droite */
+.activites__photo .cadre,
+.activites__titre,
+.activites__texte { transition: transform .45s cubic-bezier(.4, 0, .2, 1), opacity .45s ease; }
+/* Zone de survol fixe (le texte qui glisse ne doit pas relancer le survol) */
+.activites__zone { position: absolute; left: 474px; top: 2079px; width: 618px; height: 200px; cursor: pointer; }
+.activites__zone .activites__titre { left: 0; top: 0; }
+.activites__zone .activites__texte { left: 65px; top: 53px; }
+.activites__zone:focus-visible { outline: none; }
+.activites__zone:focus-visible .activites__texte { outline: 2px solid var(--bleu); outline-offset: 8px; }
+.is-sortie { transform: translateX(-48px) !important; opacity: 0; }
+.is-entree { transform: translateX(48px) !important; opacity: 0; transition: none !important; }
+.activites__photo .cadre.is-sortie, .activites__photo .cadre.is-entree { transform: translateX(-36px) !important; }
+.activites__photo .cadre.is-entree { transform: translateX(36px) !important; }
+/* Retour en arrière (scroll vers le haut) : même mouvement, dans l'autre sens */
+.is-sortie-d { transform: translateX(48px) !important; opacity: 0; }
+.is-entree-g { transform: translateX(-48px) !important; opacity: 0; transition: none !important; }
+.activites__photo .cadre.is-sortie-d { transform: translateX(36px) !important; }
+.activites__photo .cadre.is-entree-g { transform: translateX(-36px) !important; }
+@media (prefers-reduced-motion: reduce) {
+  .is-sortie, .is-entree, .is-sortie-d, .is-entree-g,
+  .activites__photo .cadre.is-sortie, .activites__photo .cadre.is-entree,
+  .activites__photo .cadre.is-sortie-d, .activites__photo .cadre.is-entree-g { transform: none !important; }
+}
+
+/* ---------- Cours ---------- */
+/* Ancre du menu « Les cours » : un peu au-dessus des cartes */
+.ancre-cours { position: absolute; left: 0; top: 2570px; width: 1px; height: 1px; }
+.carte {
+  position: absolute; top: 2610px;
+  width: 399px; height: 514px;
+  background: var(--blanc);
+  border: 1px solid var(--noir);
+  overflow: hidden;
+  transition: transform .25s, box-shadow .25s;
+}
+.carte:hover { transform: translateY(-4px); box-shadow: 0 10px 24px #0000001f; }
+.carte--licence { left: 104px; }
+.carte--enfants { left: 521px; }
+.carte--adultes { left: 938px; }
+.carte__img { position: absolute; left: 0; top: -1px; width: 396px; height: 210px; background: var(--gris-placeholder); overflow: hidden; }
+.carte__img .cadre { left: 0; top: 0; width: 396px; height: 229px; }
+.carte--licence .carte__img { width: 397px; }
+.carte--licence .carte__img .cadre { top: -1px; width: 398.849px; height: 231px; }
+.carte__titre { left: 24px; top: 233px; }
+.carte__desc { left: 24px; top: 299px; width: 331px; color: var(--texte-50); }
+.carte__prix { left: 24px; top: 420px; }
+.carte__info { left: 24px; top: 467px; width: 258px; color: var(--texte-50); }
+.carte__reserver { left: 281px; top: 467px; color: var(--texte-50); white-space: nowrap; }
+.carte:hover .carte__reserver { color: var(--bleu); }
+.cours__btn { position: absolute; left: 650px; top: 3209px; width: 130px; }
+
+/* ---------- Équipe ---------- */
+/* Positions = maquette − 3336. */
+.equipe { position: absolute; left: 0; top: 3336px; width: 1440px; height: 1109px; }
+/* Zone du centre : souris dedans, la molette fait avancer l'animation au lieu de la page */
+.equipe__zone { position: absolute; left: 470px; top: 541px; width: 520px; height: 470px; z-index: 2; cursor: ns-resize; }
+.equipe__dessin { position: absolute; left: -67px; top: 0; width: 693px; height: 693px; transform: scaleX(-1); }
+.equipe__dessin img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Colonnes de portraits : 2 portraits entiers + le haut du 3e, comme dans la maquette */
+.equipe__col { position: absolute; overflow: hidden; }
+.equipe__col--g { left: 50px; top: 441px; width: 343px; height: 668px; }
+.equipe__col--d { left: 1009px; top: 436px; width: 375px; height: 673px; } /* élargie à gauche pour les noms longs */
+.equipe__piste { position: relative; }
+.equipe__piste.is-roule { transition: transform .7s cubic-bezier(.65, 0, .35, 1); }
+.membre { position: relative; height: 286px; }
+.membre__photo { position: absolute; top: 0; width: 211px; height: 248px; overflow: hidden; background: var(--gris-placeholder); }
+.membre__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.equipe__col--d .membre__photo { right: 0; width: 213px; height: 250px; }
+.membre__nom, .membre__poste { position: absolute; font-size: 12px; font-weight: 600; white-space: nowrap; padding: 1px 0; }
+.membre__nom { top: 207px; color: var(--bleu); background: var(--blanc); }
+.membre__poste { top: 224px; color: var(--texte-50); }
+.equipe__col--g .membre__nom, .equipe__col--g .membre__poste { left: 221px; }
+.equipe__col--d .membre__nom, .equipe__col--d .membre__poste { right: 221px; text-align: right; }
+.membre.is-centre .membre__nom { background: var(--bleu); color: var(--blanc); padding: 1px 4px; }
+
+/* Bloc central : la personne mise en avant */
+.equipe__centre { position: absolute; left: 0; top: 0; transition: opacity .35s ease, transform .35s ease; }
+.equipe__centre.is-change { opacity: 0; transform: translateY(14px); }
+.equipe__js { position: absolute; left: 480px; top: 551px; width: 305px; height: 369px; overflow: hidden; background: var(--gris-placeholder); }
+.equipe__js .cadre { left: -505px; top: 0; width: 1059px; height: 614px; }
+.equipe__js .cadre.is-portrait { left: 0; width: 305px; height: 369px; }
+.equipe__js .cadre.is-portrait img { object-position: center top; }
+.equipe__js-nom { position: absolute; left: 650px; top: 839px; color: var(--blanc); white-space: nowrap; }
+.equipe__js-presa { position: absolute; left: 650px; top: 889px; width: 324px; color: var(--blanc); }
+@media (prefers-reduced-motion: reduce) {
+  .equipe__piste.is-roule, .equipe__centre { transition: none; }
+}
+
+/* ---------- Vidéo (sous le footer, comme dans la maquette) ---------- */
+/* Le GIF (1920×1080) contient une vidéo verticale de 720 px de large centrée
+   (x 600 → 1320), le reste est transparent. On agrandit l'image pour que
+   cette vidéo couvre les 1440 px, en gardant la hauteur de 542 px (recadrage centré). */
+.video-home { left: 0; top: 5325px; width: 1440px; height: 542px; background: var(--noir); }
+.video-home img { width: 266.667%; height: 398.524%; left: -83.333%; top: -149.262%; }

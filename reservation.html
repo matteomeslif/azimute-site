@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Réserver — Azymute</title>
+  <meta name="description" content="Réservez votre session, séance d'essai, cours à l'année ou stage de skate et longboard au Hangar, à Nantes.">
+  <meta name="robots" content="noindex">
+  <link rel="preload" href="assets/fonts/Inter-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/reservation.css">
+</head>
+<body>
+<div class="canvas canvas--flux">
+
+  <!-- ===== Header ===== -->
+  <header class="header header--sombre" style="left:43px; top:23px;">
+    <a href="index.html" class="header__logo" aria-label="Accueil Azymute"><img class="logo-img" src="assets/img/logo-bleu.png" alt="Azymute"></a>
+    <nav class="header__menu">
+      <div class="header__infos">
+        <a href="index.html#cours" class="header__lien">Les cours</a>
+        <a href="histoire.html" class="header__lien">Notre histoire</a>
+      </div>
+      <a href="cours.html#reserver" class="btn">Réserver un cours</a>
+    </nav>
+  </header>
+
+  <!-- ===== Réservation ===== -->
+  <main class="resa">
+    <div class="resa__inner" id="resa-inner">
+      <div class="resa__col">
+        <div class="resa-titre" id="resa-titre">
+          <h1>Réserver chez Azymute</h1>
+          <p>Hangar · 9 Allée des Vinaigriers, Nantes · skate &amp; longboard</p>
+        </div>
+        <ol class="etapes" id="etapes" aria-label="Étapes de réservation"></ol>
+        <div id="vue" class="resa__col" style="width:auto"></div>
+      </div>
+      <aside class="resa__side" id="resa-side">
+        <div class="recap" id="recap" aria-live="polite"></div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer footer--flux">
+    <a href="index.html" class="header__logo footer__logo" aria-label="Accueil Azymute"><img class="logo-img" src="assets/img/logo-blanc.png" alt="Azymute"></a>
+    <a href="cours.html#reserver" class="btn">Réserver un cours</a>
+    <p class="abs footer__slogan t-header">Pour les riders par les riders depuis 1989.</p>
+    <div class="abs footer__infos">
+      <p class="footer__lieu">9 Allée des Vinaigriers,<br>Nantes (44200)</p>
+      <div class="footer__contact">
+        <a href="mailto:azymuteskate@gmail.com">azymuteskate@gmail.com</a>
+        <a href="tel:+33686747614">06 86 74 76 14</a>
+      </div>
+    </div>
+    <div class="abs footer__bas">
+      <nav class="footer__mentions">
+        <a href="#">Mentions légales</a>
+        <a href="#">Confidentialité</a>
+        <a href="#">Cookies</a>
+      </nav>
+      <a class="footer__instagram" href="https://www.instagram.com/azymuteskateclub" target="_blank" rel="noopener" aria-label="Instagram d'Azymute"><img src="assets/img/instagram.png" alt=""></a>
+    </div>
+  </footer>
+
+</div>
+<script src="js/main.js"></script>
+<script src="js/reservation.js"></script>
+</body>
+</html>

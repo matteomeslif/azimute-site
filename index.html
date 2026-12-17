@@ -3,92 +3,135 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Azimute</title>
-  <meta name="description" content="Azimute — site en construction.">
-  <style>
-    :root {
-      --bg: #f6f4ef;
-      --text: #1b1b1b;
-      --muted: #6b6b6b;
-      --accent: #2b5cff;
-      --max: 1100px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    a { color: inherit; }
-
-    .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
-
-    /* En-tête */
-    header { padding: 24px 0; }
-    header .container { display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-weight: 700; font-size: 1.25rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
-    nav ul { list-style: none; display: flex; gap: 28px; }
-    nav a { text-decoration: none; color: var(--muted); }
-    nav a:hover { color: var(--text); }
-
-    /* Section principale */
-    main { flex: 1; display: flex; align-items: center; }
-    .hero { padding: 80px 0; }
-    .hero h1 { font-size: clamp(2.5rem, 7vw, 5.5rem); line-height: 1.05; letter-spacing: -0.02em; max-width: 14ch; }
-    .hero p { margin-top: 24px; font-size: 1.15rem; color: var(--muted); max-width: 48ch; }
-    .btn {
-      display: inline-block; margin-top: 36px; padding: 14px 28px;
-      background: var(--text); color: var(--bg); text-decoration: none; border-radius: 999px;
-      transition: background 0.2s;
-    }
-    .btn:hover { background: var(--accent); }
-
-    /* Pied de page */
-    footer { padding: 24px 0; color: var(--muted); font-size: 0.9rem; }
-
-    @media (max-width: 600px) {
-      nav ul { gap: 16px; }
-    }
-  </style>
+  <title>Azymute — Skate club à Nantes</title>
+  <meta name="description" content="École de skateboard à Nantes : cours de skate tous niveaux, loisirs et compétition, encadrés par des moniteurs diplômés d'État.">
+  <link rel="preload" href="assets/fonts/Inter-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
+<div class="canvas canvas--home">
 
-  <header>
-    <div class="container">
-      <a href="#" class="logo">Azimute</a>
-      <nav>
-        <ul>
-          <li><a href="#projets">Projets</a></li>
-          <li><a href="#a-propos">À propos</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
+  <!-- ===== Hero ===== -->
+  <section class="hero" aria-label="Accueil">
+    <div class="cadre hero__cadre">
+      <img src="assets/img/hero.png" alt="">
+      <div class="hero__voile"></div>
     </div>
+    <h1 class="abs hero__typo">
+      <span class="hero__typo-crop"><img src="assets/img/typo-azymute.png" alt="Azymute"></span>
+    </h1>
+    <p class="abs hero__disciplines t-sous-titre-2">
+      <span style="left:0">Skate</span><span style="left:66px">.</span><span style="left:86px">Longboard</span><span style="left:198px">.</span><span style="left:218px">BMX</span>
+    </p>
+    <p class="abs hero__slogan t-sous-titre-2">Pour les riders par les riders depuis 1989.</p>
+  </section>
+
+  <!-- ===== Header ===== -->
+  <header class="header header--clair" style="left:43px; top:23px;">
+    <a href="index.html" class="header__logo" aria-label="Accueil Azymute"><img class="logo-img" src="assets/img/logo-blanc.png" alt="Azymute"></a>
+    <nav class="header__menu">
+      <div class="header__infos">
+        <a href="#cours" class="header__lien">Les cours</a>
+        <a href="histoire.html" class="header__lien">Notre histoire</a>
+      </div>
+      <a href="cours.html" class="btn">Réserver un cours</a>
+    </nav>
   </header>
 
-  <main>
-    <section class="hero container">
-      <h1>Trouver le bon cap.</h1>
-      <p>Bienvenue sur le site d'Azimute. Le site est en cours de construction — revenez bientôt.</p>
-      <a href="#contact" class="btn">Nous contacter</a>
-    </section>
-  </main>
+  <!-- ===== Présentation ===== -->
+  <p class="abs presa__ville t-body-3">Nantes</p>
+  <p class="abs presa__adresse t-body-3">9 Allée des Vinaigriers</p>
+  <h2 class="abs presa__phrase t-phrase marqueur">École de skateboard, cours de skate tous niveaux&nbsp; loisirs et compétition.<br>Encadrés par des&nbsp; moniteurs diplômés d’Etat et organisation d’évènements.</h2>
+  <div class="abs chiffres">
+    <div class="chiffre"><p class="chiffre__nombre">1500</p><p class="chiffre__label t-body-1">Adhérents</p></div>
+    <div class="chiffre"><p class="chiffre__nombre">15</p><p class="chiffre__label t-body-1">Compétitions à l’année</p></div>
+    <div class="chiffre"><p class="chiffre__nombre">10</p><p class="chiffre__label t-body-1">Moniteurs diplômés d’État</p></div>
+  </div>
 
-  <footer>
-    <div class="container">
-      &copy; <span id="annee"></span> Azimute
+  <!-- ===== Activités ===== -->
+  <!-- Carrousel : au survol du texte, l'image de droite passe au centre (Longboard → BMX → Skate). -->
+  <div class="abs activites__photos" id="activites-photos">
+    <div class="activites__photo"><div class="cadre"><img src="assets/img/activite-1.jpg" alt="Session de skate au Hangar"></div></div>
+    <div class="activites__photo"><div class="cadre"><img src="assets/img/activite-2.jpg" alt="Riders d'Azymute au skatepark"></div></div>
+    <div class="activites__photo"><div class="cadre"><img src="assets/img/activite-3.jpg" alt="Pratique du BMX"></div></div>
+  </div>
+  <div class="activites__zone" id="activites-zone" tabindex="0" aria-label="Activités : survolez ou touchez le texte pour découvrir l'activité suivante">
+    <h2 class="abs activites__titre t-sous-titre marqueur" id="activites-titre">Long board</h2>
+    <p class="abs activites__texte t-body-1" id="activites-texte" aria-live="polite">Le longboard (ou longskate) est une forme de skateboard pratiquée sur une planche plus longue et plus stable que celle d’un skateboard classique, équipée de roues plus grandes et souvent de trucks différents pour favoriser la stabilité, le roulage fluide et les virages amples.</p>
+  </div>
+  <a href="cours.html" class="btn activites__btn">Reserver</a>
+
+  <!-- ===== Cours ===== -->
+  <span id="cours" class="ancre-cours" aria-hidden="true"></span>
+  <a href="reservation.html?p=licence" class="carte carte--licence">
+    <div class="carte__img"><div class="cadre"><img src="assets/img/cours-licence.jpg" alt=""></div></div>
+    <h3 class="abs carte__titre t-sous-titre-3">Licence simple</h3>
+    <p class="abs carte__desc t-body-3">La licence permet de pratiquer le skate dans un cadre encadré, reconnu au niveau national, et qui offre avantages compétitifs, assurance et accès à l’encadrement et aux compétitions.</p>
+    <p class="abs carte__prix t-prix">70 €</p>
+    <p class="abs carte__info t-body-3">+ Certificat médicale</p>
+    <p class="abs carte__reserver t-body-3">Réserver ↗</p>
+  </a>
+  <a href="reservation.html?p=cours-enfants" class="carte carte--enfants">
+    <div class="carte__img"><div class="cadre"><img src="assets/img/cours-enfants.jpg" alt=""></div></div>
+    <h3 class="abs carte__titre t-sous-titre-3">Cours enfants</h3>
+    <p class="abs carte__desc t-body-3">Accompagnement dans l’apprentissage des bases:&nbsp; équilibre, freinage, virages, en toute confiance</p>
+    <p class="abs carte__prix t-prix">290 €</p>
+    <p class="abs carte__info t-body-3">7-16 ans</p>
+    <p class="abs carte__reserver t-body-3">Réserver ↗</p>
+  </a>
+  <a href="reservation.html?p=cours-adultes" class="carte carte--adultes">
+    <div class="carte__img"><div class="cadre"><img src="assets/img/cours-adultes.jpg" alt=""></div></div>
+    <h3 class="abs carte__titre t-sous-titre-3">Cours adultes</h3>
+    <p class="abs carte__desc t-body-3">Accompagnement dans l’apprentissage approfondi: figures, ollies, trick</p>
+    <p class="abs carte__prix t-prix">300 €</p>
+    <p class="abs carte__info t-body-3">à partir de 17 ans</p>
+    <p class="abs carte__reserver t-body-3">Réserver ↗</p>
+  </a>
+  <a href="cours.html" class="btn cours__btn">Réserver</a>
+
+  <!-- ===== Équipe ===== -->
+  <!-- Souris sur le bloc central, la molette ne fait plus défiler la page (js/main.js) :
+       à chaque cran, le centre affiche le portrait du haut à droite, puis les colonnes
+       tournent d'une photo et le centre affiche le portrait du haut à gauche, etc. -->
+  <section class="equipe" id="equipe" aria-label="L'équipe">
+    <div class="equipe__dessin"><img src="assets/img/ornement-equipe.png" alt=""></div>
+    <div class="equipe__col equipe__col--g"><div class="equipe__piste" id="equipe-gauche"></div></div>
+    <div class="equipe__col equipe__col--d"><div class="equipe__piste" id="equipe-droite"></div></div>
+    <div class="equipe__centre" id="equipe-centre" aria-live="polite">
+      <div class="equipe__js"><div class="cadre"><img src="assets/img/equipe-js-grand.png" alt="Jean-Simon Chauvet"></div></div>
+      <h3 class="equipe__js-nom t-sous-titre marqueur">Jean-Simon Chauvet</h3>
+      <p class="equipe__js-presa t-sous-titre-2 marqueur">Président de l’asso, pratiquant depuis 1987 j’ai été coach, secrétaire puis président. Je forme aujourd’hui les moniteurs skate du Hangar.</p>
+    </div>
+    <div class="equipe__zone" id="equipe-zone" tabindex="0" aria-label="L'équipe : faites défiler ou utilisez les flèches pour découvrir les membres"></div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer" style="top:4564px;">
+    <a href="index.html" class="header__logo footer__logo" aria-label="Accueil Azymute"><img class="logo-img" src="assets/img/logo-blanc.png" alt="Azymute"></a>
+    <a href="cours.html" class="btn">Réserver un cours</a>
+    <p class="abs footer__slogan t-header">Pour les riders par les riders depuis 1989.</p>
+    <div class="abs footer__infos">
+      <p class="footer__lieu">9 Allée des Vinaigriers,<br>Nantes (44200)</p>
+      <div class="footer__contact">
+        <a href="mailto:azymuteskate@gmail.com">azymuteskate@gmail.com</a>
+        <a href="tel:+33686747614">06 86 74 76 14</a>
+      </div>
+    </div>
+    <div class="abs footer__bas">
+      <nav class="footer__mentions">
+        <a href="#">Mentions légales</a>
+        <a href="#">Confidentialité</a>
+        <a href="#">Cookies</a>
+      </nav>
+      <a class="footer__instagram" href="https://www.instagram.com/azymuteskateclub" target="_blank" rel="noopener" aria-label="Instagram d'Azymute"><img src="assets/img/instagram.png" alt=""></a>
     </div>
   </footer>
 
-  <script>
-    document.getElementById("annee").textContent = new Date().getFullYear();
-  </script>
+  <!-- ===== Vidéo ===== -->
+  <div class="crop video-home"><img src="assets/img/video-home.gif" alt="Vidéo de skate au Hangar" loading="lazy"></div>
+
+</div>
+<script src="js/main.js"></script>
 </body>
 </html>

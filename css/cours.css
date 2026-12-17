@@ -1,0 +1,105 @@
+/* =========================================================
+   Page « Wireframe - Cours » (1440 × 4156)
+   ========================================================= */
+.canvas--cours { height: 4156px; }
+
+.video-cours { left: 0; top: 2px; width: 1440px; height: 516px; overflow: hidden; }
+.video-cours img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Titre ---------- */
+.resa-titre { left: 160px; top: 632px; display: flex; flex-direction: column; gap: 6px; white-space: nowrap; }
+.resa-titre h1 { color: var(--texte-fonce); }
+.resa-titre p { color: var(--texte-doux); }
+
+/* ---------- Contenu ---------- */
+.contenu { left: 160px; top: 711px; display: flex; gap: 40px; align-items: flex-start; padding: 40px 0 96px; }
+.col-principale { width: 720px; display: flex; flex-direction: column; gap: 28px; }
+.col-principale__groupe { display: flex; flex-direction: column; gap: 28px; }
+.col-principale__offres { padding-top: 50px; }
+.col-laterale { width: 360px; display: flex; flex-direction: column; gap: 16px; color: var(--texte-fonce); }
+
+/* Étapes */
+.etapes { display: flex; align-items: center; gap: 12px; }
+.etape { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--texte-doux); white-space: nowrap; }
+.etape__num {
+  width: 24px; height: 24px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--gris-clair); color: var(--texte-doux);
+}
+.etape.is-active { color: var(--texte-fonce); }
+.etape.is-active .etape__num { background: var(--bleu); color: var(--blanc); }
+.etapes__trait { width: 32px; height: 1px; background: var(--gris-clair); }
+
+/* Puces de filtre */
+.filtres { display: flex; align-items: center; gap: 8px; }
+.filtres__label { font-size: 12px; color: var(--texte-doux); }
+.chip {
+  padding: 8px 14px;
+  border: 1px solid var(--gris-clair);
+  border-radius: 999px;
+  background: var(--blanc);
+  color: var(--texte-fonce);
+  font-size: 12px; font-weight: 600;
+  line-height: normal;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color .2s, background .2s, color .2s;
+}
+.chip:hover { border-color: var(--bleu); }
+.chip.is-active { background: var(--bleu); border-color: var(--bleu); color: var(--blanc); }
+
+/* Sections de prestations */
+.offre { display: flex; flex-direction: column; gap: 12px; }
+.offre__entete { display: flex; flex-direction: column; gap: 4px; }
+.offre__entete h2 { color: var(--texte-fonce); }
+.offre__entete p { color: var(--texte-doux); width: 700px; }
+.liste { background: var(--blanc); border-radius: 10px; box-shadow: var(--ombre-carte); padding: 8px 24px; }
+.prestation { display: flex; align-items: center; gap: 16px; padding: 16px 0; }
+.prestation:not([hidden]) ~ .prestation:not([hidden]) { border-top: 1px solid var(--gris-clair); }
+.prestation__nom { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 3px; white-space: nowrap; }
+.prestation__nom strong { font-size: 16px; font-weight: 600; color: var(--texte-fonce); }
+.prestation__nom span { font-size: 12px; color: var(--texte-doux); }
+.prestation__duree { font-size: 16px; color: var(--texte-doux); white-space: nowrap; }
+.prestation__point { font-size: 13px; font-weight: 400; color: var(--texte-doux); }
+.prestation__prix { font-size: 16px; color: var(--texte-fonce); white-space: nowrap; }
+.choisir {
+  display: inline-block;
+  padding: 8px 16px; border: 0; border-radius: 6px;
+  background: var(--bleu); color: var(--blanc);
+  font-size: 12px; font-weight: 600; line-height: normal;
+  cursor: pointer; white-space: nowrap;
+  transition: background .2s;
+}
+.choisir:hover { background: #2a1dc4; }
+
+/* Colonne latérale */
+.info { border-radius: 10px; box-shadow: var(--ombre-carte); padding: 20px 24px; display: flex; flex-direction: column; gap: 10px; background: var(--blanc); }
+.info--lavande { background: var(--lavande); }
+.info h3 { font-size: 16px; font-weight: 600; white-space: nowrap; }
+.info p { font-size: 12px; width: 312px; white-space: pre-wrap; }
+.info__intro { padding-bottom: 15px; } /* ligne vide après le texte, comme dans Figma */
+
+/* ---------- Formulaire de contact ---------- */
+.contact__titre { left: 570px; top: 2602px; width: 300px; color: var(--noir); white-space: nowrap; }
+.contact__sous-titre { left: 542px; top: 2686px; width: 356px; }
+.champ {
+  position: absolute;
+  border: 1px solid var(--texte-50);
+  background: var(--blanc);
+  padding: 0 19px;
+  font-size: 16px; font-weight: 600;
+  color: var(--noir);
+  outline: none;
+  transition: border-color .2s;
+}
+.champ::placeholder { color: var(--texte-50); opacity: 1; }
+.champ:focus { border-color: var(--bleu); }
+textarea.champ { padding-top: 16px; resize: none; }
+.contact__envoyer {
+  position: absolute; left: 266px; top: 3106px; width: 152px; height: 59px;
+  background: var(--noir); border: 1px solid var(--texte-50);
+  color: var(--blanc); font-size: 16px; font-weight: 600;
+  cursor: pointer; transition: background .2s;
+}
+.contact__envoyer:hover { background: var(--bleu); }
+.contact-form__merci { left: 440px; top: 3126px; color: var(--bleu); font-size: 16px; }
