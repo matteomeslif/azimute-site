@@ -53,36 +53,29 @@
 .activites__photo:nth-child(2) .cadre { left: 0; top: -9px; width: 511px; height: 296px; }
 .activites__photo:nth-child(3) { width: 321px; }
 .activites__photo:nth-child(3) .cadre { left: 0; top: -22px; width: 321px; height: 321px; }
-.activites__titre { left: 474px; top: 2079px; color: var(--gris-clair); white-space: nowrap; }
-.activites__texte { left: 539px; top: 2132px; width: 553px; }
-.activites__btn { position: absolute; left: 931px; top: 2318px; width: 130px; }
+.activites__titre { left: 474px; top: 2013px; color: var(--gris-clair); white-space: nowrap; }
+.activites__texte { left: 539px; top: 2066px; width: 553px; }
+.activites__btn { position: absolute; left: 931px; top: 2252px; width: 130px; }
 
-/* Carrousel : glissement léger vers la gauche (sortie), puis arrivée depuis la droite */
-.activites__photo .cadre,
-.activites__titre,
-.activites__texte { transition: transform .45s cubic-bezier(.4, 0, .2, 1), opacity .45s ease; }
-/* Zone de survol fixe (le texte qui glisse ne doit pas relancer le survol) */
-/* Couvre d'un seul tenant la photo centrale, le titre et le texte (sans l'écart entre eux) :
-   souris dedans, la molette fait tourner le carrousel au lieu de faire défiler la page */
-.activites__zone { position: absolute; left: 458px; top: 1669px; width: 634px; height: 630px; cursor: pointer; }
-.activites__zone .activites__titre { left: 16px; top: 410px; }
-.activites__zone .activites__texte { left: 81px; top: 463px; }
-.activites__zone:focus-visible { outline: none; }
-.activites__zone:focus-visible .activites__texte { outline: 2px solid var(--bleu); outline-offset: 8px; }
-.is-sortie { transform: translateX(-48px) !important; opacity: 0; }
-.is-entree { transform: translateX(48px) !important; opacity: 0; transition: none !important; }
-.activites__photo .cadre.is-sortie, .activites__photo .cadre.is-entree { transform: translateX(-36px) !important; }
-.activites__photo .cadre.is-entree { transform: translateX(36px) !important; }
-/* Retour en arrière (scroll vers le haut) : même mouvement, dans l'autre sens */
-.is-sortie-d { transform: translateX(48px) !important; opacity: 0; }
-.is-entree-g { transform: translateX(-48px) !important; opacity: 0; transition: none !important; }
-.activites__photo .cadre.is-sortie-d { transform: translateX(36px) !important; }
-.activites__photo .cadre.is-entree-g { transform: translateX(-36px) !important; }
-@media (prefers-reduced-motion: reduce) {
-  .is-sortie, .is-entree, .is-sortie-d, .is-entree-g,
-  .activites__photo .cadre.is-sortie, .activites__photo .cadre.is-entree,
-  .activites__photo .cadre.is-sortie-d, .activites__photo .cadre.is-entree-g { transform: none !important; }
+/* Flèches du carrousel : au repos, à cheval sur les bords extérieurs du carrousel
+   (bord gauche de la photo de gauche, bord droit de la photo de droite).
+   Diamètre = 1/4 de la hauteur des photos (278 / 4 = 69,5 px) */
+.activites__fleche {
+  position: absolute; top: 1773.25px;
+  width: 69.5px; height: 69.5px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 50%;
+  background: var(--blanc); color: var(--noir);
+  cursor: pointer;
+  transition: transform .25s ease-out; /* retour à sa place */
 }
+/* Souris sur la photo de gauche ou de droite : la flèche suit le curseur (js/main.js) */
+.activites__fleche.is-aimantee { transition-duration: .08s; }
+@media (prefers-reduced-motion: reduce) { .activites__fleche, .activites__fleche.is-aimantee { transition: none; } }
+.activites__fleche--g { left: 23.25px; }
+.activites__fleche--d { left: 1347.25px; }
+.activites__fleche svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.activites__fleche:focus-visible { outline: 3px solid var(--bleu); outline-offset: 3px; }
 
 /* ---------- Cours ---------- */
 /* Ancre du menu « Les cours » : un peu au-dessus des cartes */

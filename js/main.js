@@ -58,11 +58,12 @@
 })();
 
 // 4. Accueil : carrousel « Activités »
-//    Au scroll pendant le survol du texte central (ou au clic / Entrée), l'image de droite passe au centre :
+//    Les flèches gauche / droite changent d'activité, en boucle et sans animation :
 //    Longboard → BMX → Skate → Longboard. Recadrages repris des 3 états du Figma.
 (function () {
-  const zone = document.getElementById("activites-zone");
-  if (!zone) return;
+  const precedent = document.getElementById("activites-prec");
+  const suivant = document.getElementById("activites-suiv");
+  if (!precedent || !suivant) return;
   const cadres = [...document.querySelectorAll("#activites-photos .cadre")];
   const imgs = cadres.map((c) => c.querySelector("img"));
   const titre = document.getElementById("activites-titre");
@@ -93,10 +94,6 @@
   ];
 
   let etat = 0;
-  let occupe = false;
-  let verrou = 0; // absorbe l'inertie du trackpad juste après un changement
-  const DUREE = 450;
-  const elements = [...cadres, titre, texte];
 
   function afficher(e) {
     e.photos.forEach(([nom, l, t, w, h], i) => {
@@ -108,48 +105,47 @@
     texte.textContent = e.texte;
   }
 
-  // sens = 1 : activité suivante (glisse vers la gauche) ; -1 : précédente (vers la droite)
+  // sens = 1 : activité suivante ; -1 : précédente
   function aller(sens) {
-    if (occupe) return;
-    occupe = true;
     etat = (etat + sens + ETATS.length) % ETATS.length;
-    const sortie = sens > 0 ? "is-sortie" : "is-sortie-d";
-    const entree = sens > 0 ? "is-entree" : "is-entree-g";
-    // 1. tout glisse légèrement en s'effaçant (léger décalage entre les éléments)
-    elements.forEach((el, i) => { el.style.transitionDelay = i * 40 + "ms"; el.classList.add(sortie); });
-    setTimeout(() => {
-      // 2. on change le contenu, qui revient depuis l'autre côté
-      afficher(ETATS[etat]);
-      elements.forEach((el) => { el.classList.remove(sortie); el.classList.add(entree); });
-      void zone.offsetWidth; // force le navigateur à prendre en compte la position de départ
-      elements.forEach((el) => el.classList.remove(entree));
-      setTimeout(() => {
-        elements.forEach((el) => (el.style.transitionDelay = ""));
-        occupe = false;
-        verrou = Date.now() + 350;
-      }, DUREE + 200);
-    }, DUREE + 120);
+    afficher(ETATS[etat]);
   }
 
-  // Souris dans la zone (photo centrale + texte) : la page ne défile jamais.
-  // Molette vers le bas = activité suivante, en boucle (Longboard → BMX → Skate → Longboard) ;
-  // vers le haut = activité précédente.
-  const surMolette = (e) => {
-    e.preventDefault();
-    if (Math.abs(e.deltaY) < 2 || occupe || Date.now() < verrou) return;
-    aller(e.deltaY > 0 ? 1 : -1);
-  };
-  // zones actives : le texte central et la photo centrale
-  zone.addEventListener("wheel", surMolette, { passive: false });
-  cadres[1].parentElement.addEventListener("wheel", surMolette, { passive: false });
+  precedent.addEventListener("click", () => aller(-1));
+  suivant.addEventListener("click", () => aller(1));
 
-  // Écrans tactiles et clavier : un toucher / Entrée passe à l'activité suivante
-  zone.addEventListener("click", () => aller(1));
-  zone.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); aller(1); }
-    if (e.key === "ArrowRight") aller(1);
-    if (e.key === "ArrowLeft") aller(-1);
+  // Aimantation : souris sur la photo de gauche ou de droite, sa flèche se centre sur le curseur ;
+  // elle reprend sa place dès que la souris quitte la photo. Rien au toucher.
+  const aimants = [
+    { photo: cadres[0].parentElement, fleche: precedent, sens: -1 },
+    { photo: cadres[2].parentElement, fleche: suivant, sens: 1 },
+  ];
+  let souris = null; // dernière position du curseur dans la fenêtre
+
+  function aimanter() {
+    aimants.forEach(({ photo, fleche }) => {
+      const r = photo.getBoundingClientRect();
+      const dedans = souris && souris.x >= r.left && souris.x <= r.right && souris.y >= r.top && souris.y <= r.bottom;
+      fleche.classList.toggle("is-aimantee", !!dedans);
+      if (!dedans) { fleche.style.transform = ""; return; }
+      const zoom = r.width / photo.offsetWidth; // la page est mise à l'échelle (voir 1.)
+      const c = fleche.offsetParent.getBoundingClientRect();
+      // position de repos de la flèche (left / top ne tiennent pas compte du transform)
+      const style = getComputedStyle(fleche);
+      const x = (souris.x - c.left) / zoom - parseFloat(style.left) - parseFloat(style.width) / 2;
+      const y = (souris.y - c.top) / zoom - parseFloat(style.top) - parseFloat(style.height) / 2;
+      fleche.style.transform = `translate(${x}px, ${y}px)`;
+    });
+  }
+
+  document.addEventListener("pointermove", (e) => {
+    souris = e.pointerType === "touch" ? null : { x: e.clientX, y: e.clientY };
+    aimanter();
   });
+  document.documentElement.addEventListener("pointerleave", () => { souris = null; aimanter(); });
+  window.addEventListener("scroll", aimanter, { passive: true }); // la page bouge sous le curseur
+  // Clic très rapide, avant que la flèche ait rejoint le curseur : même effet
+  aimants.forEach(({ photo, sens }) => photo.addEventListener("click", () => { if (souris) aller(sens); }));
 })();
 
 // 5. Accueil : section équipe (inspirée de la section « Line up » de kolfest.bermet.design)

@@ -50,16 +50,20 @@
   </div>
 
   <!-- ===== Activités ===== -->
-  <!-- Carrousel : au survol du texte, l'image de droite passe au centre (Longboard → BMX → Skate). -->
+  <!-- Carrousel : les flèches font passer d'une activité à l'autre (Longboard → BMX → Skate). -->
   <div class="abs activites__photos" id="activites-photos">
     <div class="activites__photo"><div class="cadre"><img src="assets/img/activite-1.jpg" alt="Session de skate au Hangar"></div></div>
     <div class="activites__photo"><div class="cadre"><img src="assets/img/activite-2.jpg" alt="Riders d'Azymute au skatepark"></div></div>
     <div class="activites__photo"><div class="cadre"><img src="assets/img/activite-3.jpg" alt="Pratique du BMX"></div></div>
   </div>
-  <div class="activites__zone" id="activites-zone" tabindex="0" aria-label="Activités : survolez ou touchez le texte pour découvrir l'activité suivante">
-    <h2 class="abs activites__titre t-sous-titre marqueur" id="activites-titre">Long board</h2>
-    <p class="abs activites__texte t-body-1" id="activites-texte" aria-live="polite">Le longboard (ou longskate) est une forme de skateboard pratiquée sur une planche plus longue et plus stable que celle d’un skateboard classique, équipée de roues plus grandes et souvent de trucks différents pour favoriser la stabilité, le roulage fluide et les virages amples.</p>
-  </div>
+  <button type="button" class="activites__fleche activites__fleche--g" id="activites-prec" aria-label="Activité précédente">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>
+  </button>
+  <button type="button" class="activites__fleche activites__fleche--d" id="activites-suiv" aria-label="Activité suivante">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
+  </button>
+  <h2 class="abs activites__titre t-sous-titre marqueur" id="activites-titre">Long board</h2>
+  <p class="abs activites__texte t-body-1" id="activites-texte" aria-live="polite">Le longboard (ou longskate) est une forme de skateboard pratiquée sur une planche plus longue et plus stable que celle d’un skateboard classique, équipée de roues plus grandes et souvent de trucks différents pour favoriser la stabilité, le roulage fluide et les virages amples.</p>
   <a href="cours.html" class="btn activites__btn">Reserver</a>
 
   <!-- ===== Cours ===== -->
