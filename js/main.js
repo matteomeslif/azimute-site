@@ -58,22 +58,22 @@
 })();
 
 // 4. Accueil : carrousel « Activités »
-//    Les flèches gauche / droite changent d'activité, en boucle et sans animation :
+//    Les flèches gauche / droite changent d'activité, en boucle. Les photos glissent d'une place à l'autre :
 //    Longboard → BMX → Skate → Longboard. Recadrages repris des 3 états du Figma.
 (function () {
   const precedent = document.getElementById("activites-prec");
   const suivant = document.getElementById("activites-suiv");
   if (!precedent || !suivant) return;
-  const cadres = [...document.querySelectorAll("#activites-photos .cadre")];
-  const imgs = cadres.map((c) => c.querySelector("img"));
+  const piste = document.getElementById("activites-photos");
+  const [skate, longboard, bmx] = piste.querySelectorAll(".activites__photo");
+  const PHOTOS = { skate, longboard, bmx };
   const titre = document.getElementById("activites-titre");
   const texte = document.getElementById("activites-texte");
 
-  const IMG = {
-    skate: { src: "assets/img/activite-1.jpg", alt: "Session de skate au Hangar" },
-    longboard: { src: "assets/img/activite-2.jpg", alt: "Riders d'Azymute au skatepark" },
-    bmx: { src: "assets/img/activite-3.jpg", alt: "Pratique du BMX" },
-  };
+  // Les 3 places (gauche, centre, droite), mesurées depuis le bord gauche du carrousel
+  const PLACES = [{ left: 0, width: 308 }, { left: 400, width: 511 }, { left: 1003, width: 321 }];
+  const LARGEUR = 1324; // largeur totale du carrousel
+  const HORS_GAUCHE = -420, HORS_DROITE = 1440; // juste hors de la page, de chaque côté
   // Pour chaque état : [image, left, top, largeur, hauteur] des cadres gauche / centre / droite
   const ETATS = [
     {
@@ -95,20 +95,64 @@
 
   let etat = 0;
 
-  function afficher(e) {
-    e.photos.forEach(([nom, l, t, w, h], i) => {
-      Object.assign(cadres[i].style, { left: l + "px", top: t + "px", width: w + "px", height: h + "px" });
-      imgs[i].src = IMG[nom].src;
-      imgs[i].alt = IMG[nom].alt;
-    });
-    titre.textContent = e.titre;
-    texte.textContent = e.texte;
+  const DUREE = 700; // glissement des photos, même valeur que dans home.css
+  const reduit = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let minuterie = 0;
+
+  function placer(photo, place, [, l, t, w, h]) {
+    photo.style.left = place.left + "px";
+    photo.style.width = place.width + "px";
+    Object.assign(photo.firstElementChild.style, { left: l + "px", top: t + "px", width: w + "px", height: h + "px" });
   }
 
-  // sens = 1 : activité suivante ; -1 : précédente
+  // La photo qui sort d'un côté rentre de l'autre : une copie termine la sortie pendant ce temps
+  function faireLeTour(photo, sens) {
+    const copie = photo.cloneNode(true);
+    [[photo, copie], [photo.firstElementChild, copie.firstElementChild]].forEach(([de, vers]) => {
+      const { left, top, width, height } = getComputedStyle(de); // position réelle, même en plein mouvement
+      Object.assign(vers.style, { left, top, width, height });
+    });
+    copie.setAttribute("aria-hidden", "true");
+    piste.append(copie);
+    photo.classList.add("is-instantane");
+    return () => {
+      copie.style.left = (sens > 0 ? HORS_GAUCHE : HORS_DROITE) + "px";
+      setTimeout(() => copie.remove(), DUREE);
+    };
+  }
+
+  // sens = 1 : activité suivante (glisse vers la gauche) ; -1 : précédente (vers la droite)
+  // Un nouveau clic pendant le mouvement repart de la position en cours : rien n'est bloqué.
   function aller(sens) {
     etat = (etat + sens + ETATS.length) % ETATS.length;
-    afficher(ETATS[etat]);
+    const e = ETATS[etat];
+    const iEntrante = sens > 0 ? 2 : 0;
+    const entrante = PHOTOS[e.photos[iEntrante][0]];
+
+    if (!reduit.matches) {
+      const sortir = faireLeTour(entrante, sens);
+      placer(entrante, { left: sens > 0 ? HORS_DROITE : HORS_GAUCHE, width: PLACES[iEntrante].width }, e.photos[iEntrante]);
+      void piste.offsetWidth; // force le navigateur à prendre en compte la position de départ
+      entrante.classList.remove("is-instantane");
+      sortir();
+    }
+    e.photos.forEach((p, i) => placer(PHOTOS[p[0]], PLACES[i], p));
+    changerTexte(e, sens);
+  }
+
+  // Le texte s'efface dans le sens du mouvement, puis le nouveau arrive de l'autre côté
+  function changerTexte(e, sens) {
+    const textes = [titre, texte];
+    const ecrire = () => { titre.textContent = e.titre; texte.textContent = e.texte; };
+    clearTimeout(minuterie);
+    if (reduit.matches) { ecrire(); return; }
+    textes.forEach((el) => { el.style.opacity = 0; el.style.transform = `translateX(${-24 * sens}px)`; });
+    minuterie = setTimeout(() => {
+      ecrire();
+      textes.forEach((el) => { el.classList.add("is-instantane"); el.style.transform = `translateX(${24 * sens}px)`; });
+      void piste.offsetWidth;
+      textes.forEach((el) => { el.classList.remove("is-instantane"); el.style.opacity = ""; el.style.transform = ""; });
+    }, 200);
   }
 
   precedent.addEventListener("click", () => aller(-1));
@@ -116,19 +160,27 @@
 
   // Aimantation : souris sur la photo de gauche ou de droite, sa flèche se centre sur le curseur ;
   // elle reprend sa place dès que la souris quitte la photo. Rien au toucher.
+  // On se repère aux places fixes, pas aux photos, qui bougent pendant le glissement.
   const aimants = [
-    { photo: cadres[0].parentElement, fleche: precedent, sens: -1 },
-    { photo: cadres[2].parentElement, fleche: suivant, sens: 1 },
+    { place: PLACES[0], fleche: precedent, sens: -1 },
+    { place: PLACES[2], fleche: suivant, sens: 1 },
   ];
   let souris = null; // dernière position du curseur dans la fenêtre
 
+  function survole(place) {
+    if (!souris) return false;
+    const r = piste.getBoundingClientRect();
+    const zoom = r.width / LARGEUR; // la page est mise à l'échelle (voir 1.)
+    const x = (souris.x - r.left) / zoom;
+    return x >= place.left && x <= place.left + place.width && souris.y >= r.top && souris.y <= r.bottom;
+  }
+
   function aimanter() {
-    aimants.forEach(({ photo, fleche }) => {
-      const r = photo.getBoundingClientRect();
-      const dedans = souris && souris.x >= r.left && souris.x <= r.right && souris.y >= r.top && souris.y <= r.bottom;
-      fleche.classList.toggle("is-aimantee", !!dedans);
+    const zoom = piste.getBoundingClientRect().width / LARGEUR;
+    aimants.forEach(({ place, fleche }) => {
+      const dedans = survole(place);
+      fleche.classList.toggle("is-aimantee", dedans);
       if (!dedans) { fleche.style.transform = ""; return; }
-      const zoom = r.width / photo.offsetWidth; // la page est mise à l'échelle (voir 1.)
       const c = fleche.offsetParent.getBoundingClientRect();
       // position de repos de la flèche (left / top ne tiennent pas compte du transform)
       const style = getComputedStyle(fleche);
@@ -145,7 +197,10 @@
   document.documentElement.addEventListener("pointerleave", () => { souris = null; aimanter(); });
   window.addEventListener("scroll", aimanter, { passive: true }); // la page bouge sous le curseur
   // Clic très rapide, avant que la flèche ait rejoint le curseur : même effet
-  aimants.forEach(({ photo, sens }) => photo.addEventListener("click", () => { if (souris) aller(sens); }));
+  piste.addEventListener("click", () => {
+    const aimant = aimants.find(({ place }) => survole(place));
+    if (aimant) aller(aimant.sens);
+  });
 })();
 
 // 5. Accueil : section équipe (inspirée de la section « Line up » de kolfest.bermet.design)

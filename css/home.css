@@ -45,17 +45,29 @@
 .chiffre__label { white-space: nowrap; }
 
 /* ---------- Activités ---------- */
-.activites__photos { left: 58px; top: 1669px; display: flex; gap: 92px; }
-.activites__photo { position: relative; height: 278px; overflow: hidden; background: var(--gris-placeholder); flex: none; }
-.activites__photo:nth-child(1) { width: 308px; }
+/* Places des photos : aussi dans js/main.js (PLACES) */
+.activites__photos { left: 58px; top: 1669px; width: 1324px; height: 278px; }
+.activites__photo { position: absolute; top: 0; height: 278px; overflow: hidden; background: var(--gris-placeholder); }
+.activites__photo:nth-child(1) { left: 0; width: 308px; }
 .activites__photo:nth-child(1) .cadre { left: -109px; top: 0; width: 480px; height: 278px; }
-.activites__photo:nth-child(2) { width: 511px; }
+.activites__photo:nth-child(2) { left: 400px; width: 511px; }
 .activites__photo:nth-child(2) .cadre { left: 0; top: -9px; width: 511px; height: 296px; }
-.activites__photo:nth-child(3) { width: 321px; }
+.activites__photo:nth-child(3) { left: 1003px; width: 321px; }
 .activites__photo:nth-child(3) .cadre { left: 0; top: -22px; width: 321px; height: 321px; }
 .activites__titre { left: 474px; top: 2013px; color: var(--gris-clair); white-space: nowrap; }
 .activites__texte { left: 539px; top: 2066px; width: 553px; }
 .activites__btn { position: absolute; left: 931px; top: 2252px; width: 130px; }
+
+/* Changement d'activité : les photos glissent d'une place à l'autre, le texte se fond */
+.activites__photo, .activites__photo .cadre {
+  transition: .7s cubic-bezier(.22, 1, .36, 1);
+  transition-property: left, top, width, height;
+}
+.activites__titre, .activites__texte { transition: opacity .2s ease, transform .35s ease-out; }
+.is-instantane, .is-instantane .cadre { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .activites__photo, .activites__photo .cadre, .activites__titre, .activites__texte { transition: none; }
+}
 
 /* Flèches du carrousel : au repos, à cheval sur les bords extérieurs du carrousel
    (bord gauche de la photo de gauche, bord droit de la photo de droite).
