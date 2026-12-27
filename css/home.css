@@ -114,7 +114,6 @@
 .carte__info { left: 24px; top: 467px; width: 258px; color: var(--texte-50); }
 .carte__reserver { left: 281px; top: 467px; color: var(--texte-50); white-space: nowrap; }
 .carte:hover .carte__reserver { color: var(--bleu); }
-.cours__btn { position: absolute; left: 650px; top: 3209px; width: 130px; }
 
 /* ---------- Équipe ---------- */
 /* Positions = maquette − 3336. */
